@@ -2,7 +2,7 @@
 
 News blog on LLM technology for Apple Silicon / Mac Studio owners — personal and business. Static HTML, GitHub Pages. No build step.
 
-- **Live:** https://alcyone53.github.io/mac-studio-ai/ (custom domain pending — Porkbun)
+- **Live:** https://macstudioai.com/ (custom domain wired Dec 17, 2026; TLS cert issuing — https://alcyone53.github.io/mac-studio-ai/ still works as fallback)
 - **GitHub:** alcyone53/mac-studio-ai
 - **Publish flow:** edit/add HTML → `git add && git commit && git push` from this repo = publish (~30–60s Pages lag). There are no hooks or cron auto-publishing.
 
@@ -16,6 +16,6 @@ News blog on LLM technology for Apple Silicon / Mac Studio owners — personal a
 
 ## TODO
 
-- [ ] Wire Porkbun domain: add `CNAME` file with the domain, set it as the GitHub Pages custom domain, point DNS (CNAME → alcyone53.github.io), then update canonical links from github.io URLs to `https://<domain>/…`.
+- [x] Wire Porkbun domain: `CNAME` file pushed, GitHub Pages custom domain set (`macstudioai.com`), DNS pointed (4 apex A records → 185.199.108–111.153, `www` CNAME → alcyone53.github.io), canonical links updated to `https://macstudioai.com/…`. Remaining: GitHub TLS cert issuance + enable Enforce HTTPS once issued.
 - [ ] Favicon / logo.
 - [ ] X profile link + handle in footer/about once confirmed; contact email.
