@@ -8,13 +8,15 @@
 <link rel="canonical" href="https://alcyone53.github.io/mac-studio-ai/about.html">
 <style>
   :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #3fb950;
-    --accent-dim: #2ea043;
+    --bg: #0e0a2a;        /* deep indigo — matches the X banner night panel */
+    --surface: #191447;
+    --border: #35296e;
+    --text: #f0ecff;      /* lavender white */
+    --muted: #a49ad0;
+    --accent: #ff4fd8;    /* neon magenta */
+    --accent-dim: #c23aa8;
+    --cyan: #00e5ff;
+    --orange: #ff6a3d;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -30,10 +32,22 @@
     border-bottom: 1px solid var(--border);
     padding: 24px 0 16px;
     margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff4fd8 55%, #ff7a2f);
+    opacity: 0.85;
   }
   .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
-  .brand h1 span { color: var(--accent); }
+  .brand h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255,79,216,0.55), 0 0 34px rgba(255,79,216,0.25);
+  }
   .tagline { color: var(--muted); font-size: 0.9rem; }
   nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
   nav a { color: var(--muted); text-decoration: none; }
@@ -64,7 +78,7 @@
   article h3 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
 
   .callout {
-    background: rgba(46,160,67,0.08);
+    background: rgba(255,79,216,0.08);
     border-left: 3px solid var(--accent-dim);
     padding: 14px 18px;
     border-radius: 0 6px 6px 0;
@@ -142,8 +156,8 @@
 
 <footer>
   <p>Mac Studio AI · Independent curation of local-AI news for Apple Silicon.</p>
-  <!-- TODO: add contact email + X profile link once the domain and handle are set -->
-  <p style="margin-top:6px;"><a href="about.html">About this project</a></p>
+  <!-- TODO: add contact email once the domain is set -->
+  <p style="margin-top:6px;"><a href="https://x.com/macstudioai">@macstudioai on X</a> · <a href="about.html">About this project</a></p>
 </footer>
 
 </div>
