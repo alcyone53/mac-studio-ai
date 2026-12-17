@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine-tuning a 35B MoE on an 8GB GPU: Unsloth's GGUF training, with the fine print — Mac Studio AI</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://macstudioai.com/unsloth-gguf-finetuning-8gb.html">
+<style>
+  :root {
+    --bg: #0e0a2a;
+    --surface: #191447;
+    --border: #35296e;
+    --text: #f0ecff;
+    --muted: #a49ad0;
+    --accent: #ff4fd8;
+    --accent-dim: #c23aa8;
+    --cyan: #00e5ff;
+    --orange: #ff6a3d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff4fd8 55%, #ff7a2f);
+    opacity: 0.85;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255,79,216,0.55), 0 0 34px rgba(255,79,216,0.25);
+  }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p { margin-bottom: 18px; font-size: 1rem; }
+  article h3 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+
+  .callout {
+    background: rgba(255,79,216,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol { margin: 0 0 18px 24px; font-size: 1rem; }
+  li { margin-bottom: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.5px; }
+
+  .sources { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--accent); text-decoration: none; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="./" style="color:inherit;text-decoration:none;">Mac Studio <span>AI</span></a></h1>
+    <div class="tagline">Local LLM hub for Mac Studio</div>
+  </div>
+  <nav>
+    <a href="./">Digest</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">December 13, 2026 · Tooling</div>
+
+  <h2>Fine-tuning a 35B MoE on an 8GB GPU: Unsloth's GGUF training, with the fine print</h2>
+  <p class="subtitle">Unsloth's documentation now describes LoRA fine-tuning of Qwen4-35B-A3B (UD-Q4_K_XL) in 8GB of VRAM — by keeping the base model packed and frozen while streaming layers through system RAM and SSD. The headline number is real; the conditions are what make it work.</p>
+
+  <h3>What happened</h3>
+  <p>Fine-tuning normally means holding full-precision weights in memory and updating them — a luxury only large GPUs afford. Two techniques change that math. GGUF training fine-tunes directly from the quantized file format (compressed weights) instead of full precision. LoRA (Low-Rank Adaptation) trains a small adapter matrix while the base model stays packed and frozen — you get a few hundred MB of "new behavior" bolted onto an untouched 35B model.</p>
+  <p>Per Unsloth's <a href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training">GGUF training guide</a>, Qwen4-35B-A3B at UD-Q4_K_XL can be LoRA-fine-tuned in 8GB of VRAM, with roughly 5–6GB resident for 1024-token sequences. The rest comes from <code>offload_layers='auto'</code>, which streams model layers GPU → RAM → SSD as needed.</p>
+
+  <div class="callout">
+    <strong>The full conditions — "8GB" alone is misleading:</strong> at least 32GB of system RAM; SSD offloading enabled; the UD-Q4_K_XL quantization specifically; LoRA-only (the base stays frozen); ~1024-token sequences. Longer sequences, bigger batches, and LoRA on MoE experts all add training memory beyond the 8GB figure. Supported hardware per the docs: NVIDIA, AMD, and CPU.
+  </div>
+
+  <h3>Why this matters</h3>
+  <p>The significance is not the specific number — it's that fine-tuning a 35B-class mixture-of-experts model stops being a datacenter activity. Owners of modest discrete GPUs can now specialize a frontier-adjacent open model for their own tasks: your coding style, your domain vocabulary, your agent's behavior. For Mac owners the trade-off is different rather than identical — unified memory already holds the whole model in RAM, so offloading tricks matter less, and fine-tuning tooling on Apple Silicon runs through MLX instead. The docs list NVIDIA/AMD/CPU support; we found no Apple Silicon path documented here yet.</p>
+
+  <h3>One hype check, while we're on this model</h3>
+  <p>A community upload — <a href="https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF">Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF</a> — has been circulating on X as a "coding beast fine-tuned on Fable-5 traces." Checked against its own model card: it is a minimal 1-epoch, rank-32 LoRA trained on 400 curated agent trajectories (from a 2,380-trajectory dataset of Claude Fable 5 outputs), with zero benchmarks published. It has not been independently evaluated; treat the "beast" framing as noise. Two practical notes if you try it anyway: it requires a separate engram/PLE table download (~11.5–21.8GB of RAM) or llama.cpp won't start, and distilling traces from a proprietary model raises unresolved terms-of-service questions for commercial use.</p>
+
+  <div class="sources">
+    Sources: <a href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training">Unsloth GGUF training docs</a> · <a href="https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF">Fable-5 distill model card (training details)</a> · <a href="https://huggingface.co/datasets/DSFFGFG456/fable-5-coding-and-debugging-traces">trace dataset</a>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>Mac Studio AI · Independent curation of local-AI news for Apple Silicon.</p>
+  <!-- TODO: add contact email once the domain is set -->
+  <p style="margin-top:6px;"><a href="https://x.com/macstudioai">@macstudioai on X</a> · <a href="about.html">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>

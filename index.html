@@ -147,7 +147,93 @@
 <main>
   <div class="digest-date">Week of December 15–19, 2026</div>
 
-  <p class="note">New entries are added as they are curated through the week.</p>
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Tools</span>
+      <span class="source">oMLX / TensorFold release notes · Dec 17, 2026</span>
+    </div>
+    <h2><a href="omlx-tensorfold-qwen4-metal.html">oMLX and TensorFold Both Shipped Qwen4 Speedups for Apple Silicon in the Same Week</a></h2>
+    <p class="summary">Two independent inference projects landed new performance work for Qwen4-35B-A3B on Metal between December 7 and 17: oMLX's DFlash speculative decoding (up to +44% decode, methodology published) and TensorFold v1.4.3–v1.4.5 with Metal 4.1 NAX acceleration.</p>
+    <div class="take"><strong>Why this matters:</strong> speculative decoding is a lossless speed trick — the output is mathematically identical, just faster. The tooling layer is catching up to the model wave; if you run Qwen4 locally, these releases are worth a look.</div>
+  </article>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Explainer</span>
+      <span class="source">Hugging Face / GitHub verification · Dec 17, 2026</span>
+    </div>
+    <h2><a href="abliteration-vs-quantization.html">Abliteration vs Quantization: Sorting Out the Viral "Uncensored Gemma 4" Post</a></h2>
+    <p class="summary">A post claiming a "Google official" uncensored Gemma 4 31B at 11.9GB with zero intelligence loss pulled ~160k views. Verification found no official release, an unsourced refusal statistic, and a size/quality claim that contradicts itself.</p>
+    <div class="take"><strong>Why this matters:</strong> abliteration removes refusal behavior; quantization shrinks the file — different levers, routinely conflated. And the editorial rule: if a viral post can't be tied to a specific repo card, treat every number as unverified.</div>
+  </article>
+
+  <div class="digest-date">Week of December 8–14, 2026</div>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Tooling</span>
+      <span class="source">Unsloth documentation · Dec 13, 2026</span>
+    </div>
+    <h2><a href="unsloth-gguf-finetuning-8gb.html">Fine-tuning a 35B MoE on an 8GB GPU: Unsloth's GGUF training, with the fine print</a></h2>
+    <p class="summary">Unsloth's docs now describe LoRA fine-tuning of Qwen4-35B-A3B (UD-Q4_K_XL) in 8GB of VRAM — by keeping the base model packed and frozen while streaming layers through system RAM and SSD. The headline number is real; the conditions are what make it work.</p>
+    <div class="take"><strong>Why this matters:</strong> fine-tuning stopped being a datacenter-only activity. Understanding the RAM-streaming trade-off tells you whether an 8GB card demo translates to your machine.</div>
+  </article>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Model releases</span>
+      <span class="source">UkisAI · public eval logs · Dec 11, 2026</span>
+    </div>
+    <h2><a href="swift-qwen4-token-efficiency.html">Swift Qwen4-35B-A3B cuts thinking tokens by more than half on Terminal-Bench</a></h2>
+    <p class="summary">UkisAI published a reasoning-efficient fine-tune that uses 54.2% fewer median "thinking" tokens on Terminal-Bench 2.1 while improving accuracy — and unlike most launch posts, the raw evaluation logs are public. The "2.5x faster" claim is quarantined in-post as unverified marketing.</p>
+    <div class="take"><strong>Why this matters:</strong> token efficiency is a real cost and latency lever for agent workloads — and public eval logs are what separate a measured result from a launch-post adjective.</div>
+  </article>
+
+  <div class="digest-date">Week of December 1–7, 2026</div>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Quantization</span>
+      <span class="source">ISTA-DASLab model card · Dec 5, 2026</span>
+    </div>
+    <h2><a href="qwen4-gsq-rco-quants.html">Qwen4-35B-A3B at 14GB: ISTA's GSQ-RCO quants, checked against the model card</a></h2>
+    <p class="summary">ISTA Austria published quantized builds shrinking Qwen4-35B-A3B from 69GB to as little as 11.88GB with benchmark scores close to the full model. We checked every number against the model card — including one correction that's been circulating wrong (ISTA Austria is not Abu Dhabi).</p>
+    <div class="take"><strong>Why this matters:</strong> a 128GB Mac Studio runs near-full-quality Qwen4 with room to spare, and even 32–64GB machines can run the small quants — with ISTA's own noise caveats stated plainly.</div>
+  </article>
+
+  <div class="digest-date">Week of November 3–9, 2026</div>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Model releases</span>
+      <span class="source">Nous Research / Hugging Face · Nov 6, 2026</span>
+    </div>
+    <h2><a href="arete-27b-nous-values-finetune.html">Nous Research Released Arete-27B, a Values Fine-Tune That Runs on Your Mac</a></h2>
+    <p class="summary">An Apache-2.0 supervised fine-tune of Qwen3.8-27B aimed at reducing "state-aligned" framing on sensitive topics. Community quants from ~16GB already exist; every headline number is vendor-reported (own eval, own judge) and presented as such.</p>
+    <div class="take"><strong>Why this matters:</strong> a working demonstration of the open-weight thesis — change a public model's behavior with a documented recipe, release weights and eval data, and anyone can audit or re-tune it themselves.</div>
+  </article>
+
+  <div class="digest-date">Week of October 27 – November 2, 2026</div>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag hot">Security</span>
+      <span class="source">Cursor notice / Chrome release notes · Oct 30, 2026</span>
+    </div>
+    <h2><a href="securing-local-ai-stack.html">Securing Your Local AI Stack: Agent Browsers and Extension Cooldowns</a></h2>
+    <p class="summary">Two real October incidents: a trojanized Claude Code extension served on Cursor's marketplace for ~11 hours, and agent tools launching stale, sandbox-off Chromium builds carrying four critical CVEs. Concrete fixes included — plus one piece of advice that was circulating wrong (Playwright 1.65.0+, not 1.64.1+).</p>
+    <div class="take"><strong>Why this matters:</strong> directly actionable for anyone running Cursor, Claude Code, or agent browser tools on a Mac — update, sandbox, clear stale caches, and enable extension cooldowns.</div>
+  </article>
+
+  <article class="item">
+    <div class="meta">
+      <span class="tag">Agents</span>
+      <span class="source">deepseek-ai GitHub · Nov 1, 2026</span>
+    </div>
+    <h2><a href="deepseek-superagent-router-worker.html">DeepSeek Open-Sourced a "Super-Agent" Prototype — Here's What It Actually Does</a></h2>
+    <p class="summary">An MIT-licensed router/worker prototype under DeepSeek's official org (~25.6k stars): cheap rules filter noise before any model call, isolated workers do the coding. The design idea is genuinely interesting; the viral "lives in your chat, GitHub and CI" framing overstates a one-repo research prototype.</p>
+    <div class="take"><strong>Why this matters:</strong> the router/worker attention-management pattern applies to any agent stack — including ones running fully on your own hardware. Fully-local operation is unverified; don't assume offline until tested.</div>
+  </article>
 
 </main>
 

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abliteration vs Quantization: Sorting Out the Viral "Uncensored Gemma 4" Post — Mac Studio AI</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://macstudioai.com/abliteration-vs-quantization.html">
+<style>
+  :root {
+    --bg: #0e0a2a;
+    --surface: #191447;
+    --border: #35296e;
+    --text: #f0ecff;
+    --muted: #a49ad0;
+    --accent: #ff4fd8;
+    --accent-dim: #c23aa8;
+    --cyan: #00e5ff;
+    --orange: #ff6a3d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff4fd8 55%, #ff7a2f);
+    opacity: 0.85;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255,79,216,0.55), 0 0 34px rgba(255,79,216,0.25);
+  }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p { margin-bottom: 18px; font-size: 1rem; }
+  article h3 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+
+  .callout {
+    background: rgba(255,79,216,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol { margin: 0 0 18px 24px; font-size: 1rem; }
+  li { margin-bottom: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.5px; }
+
+  .sources { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--accent); text-decoration: none; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="./" style="color:inherit;text-decoration:none;">Mac Studio <span>AI</span></a></h1>
+    <div class="tagline">Local LLM hub for Mac Studio</div>
+  </div>
+  <nav>
+    <a href="./">Digest</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">December 17, 2026 · Explainer</div>
+
+  <h2>Abliteration vs Quantization: Sorting Out the Viral "Uncensored Gemma 4" Post</h2>
+  <p class="subtitle">A post claiming a "Google official" uncensored Gemma 4 31B at 11.9GB with "zero intelligence loss" pulled in about 160,000 views. We checked every claim against Hugging Face and GitHub. The two techniques it mixes together are real — and the post contradicts itself on both.</p>
+
+  <h3>The claim</h3>
+  <p>On December 16, a Chinese-language post by @ggboy16888 (~2,300 likes, ~160,000 views) claimed Google had officially released an uncensored Gemma 4 31B — "moral shackles removed" via "orthogonal ablation surgery" — compressed to 11.9GB under Apache 2.0, with the refusal rate cut from 99 out of 100 test prompts to 28, and zero loss of intelligence.</p>
+  <p>Here is what verification against primary sources found.</p>
+
+  <h3>No official Google uncensored release exists</h3>
+  <p>The official repository is <a href="https://huggingface.co/google/gemma-4-31B-it">google/gemma-4-31B-it</a> (5.06M downloads, Apache-2.0 tag). What circulates as "stripped" or "uncensored" Gemma are third-party derivatives — at least five competing abliterated Gemma-4-31B repos exist on Hugging Face (from huihui-ai, paperscarecrow, llmfan46, encoder3101 and others), and the viral post names none of them. "The model" cannot be identified from the post alone.</p>
+
+  <h3>"Stripped" means abliteration — a real technique, often misunderstood</h3>
+  <div class="callout">
+    <strong>Abliteration in plain language:</strong> a training-free edit that finds the direction inside a model's internal activations associated with refusing requests, then subtracts (orthogonalizes) it from the weights. No retraining is involved, so general knowledge is largely preserved — but "largely" is not "zero," and side effects on reasoning are possible. The canonical tool is <a href="https://github.com/p-e-w/heretic">p-e-w/heretic</a> (~47,500 stars), described as "training-free language model modification: remove censorship."
+  </div>
+
+  <h3>The 11.9GB figure contradicts the "zero loss" claim</h3>
+  <p>Exactly one file on Hugging Face matches the claimed size: gemma-4-31B-it-ARA-heretic.Q2_K.gguf at 11.92GB, in mradermacher's mirror of an abliterated derivative. Q2_K is a ~2-bit quantization — extreme compression with real, measurable quality degradation. A post claiming both "11.9GB" and "zero intelligence loss" is self-contradictory: <strong>abliteration removes refusal behavior; quantization shrinks the file.</strong> They are different levers, and hype posts routinely conflate them. (For how quantization works in general, see our piece on <a href="qwen4-gsq-rco-quants.html">ISTA's Qwen4 quants</a>.)</p>
+
+  <h3>The license reality check</h3>
+  <p>Derivative repos can carry an apache-2.0 tag while the underlying base model does not travel freely: richardyoung/gemma-4-31B-it-ARA-heretic — the base of the 11.9GB file above — is gated behind manual approval ("Research access... Requests are reviewed manually," created November 5). "Download freely, no permission needed" is not accurate for that chain.</p>
+
+  <h3>The refusal statistic has no source</h3>
+  <p>The 99-to-28 refusal-rate claim has no identifiable methodology or primary benchmark behind it. We could not find where those numbers came from, so this post does not repeat them as fact. The screenshots attached to the viral post could not be retrieved for inspection either.</p>
+
+  <h3>The editorial rule this illustrates</h3>
+  <p>Viral AI hype posts on X rarely name the exact Hugging Face repository. If you can't tie the numbers — file size, refusal stats, license — to a specific repo card and its file listing, treat every figure as unverified. That single habit would have caught all four problems in this post in about ten minutes.</p>
+
+  <div class="sources">
+    Sources: <a href="https://api.fxtwitter.com/status/2133306175479525419">viral post (via fxtwitter, Dec 16 2026)</a> · <a href="https://huggingface.co/google/gemma-4-31B-it">google/gemma-4-31B-it (official repo)</a> · <a href="https://github.com/p-e-w/heretic">p-e-w/heretic (abliteration tool)</a> · <a href="https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF">mradermacher ARA-heretic GGUF mirror (file sizes)</a> · Hugging Face API searches for licenses and gating status
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>Mac Studio AI · Independent curation of local-AI news for Apple Silicon.</p>
+  <!-- TODO: add contact email once the domain is set -->
+  <p style="margin-top:6px;"><a href="https://x.com/macstudioai">@macstudioai on X</a> · <a href="about.html">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>

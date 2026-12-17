@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oMLX and TensorFold Both Shipped Qwen4 Speedups for Apple Silicon in the Same Week — Mac Studio AI</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://macstudioai.com/omlx-tensorfold-qwen4-metal.html">
+<style>
+  :root {
+    --bg: #0e0a2a;
+    --surface: #191447;
+    --border: #35296e;
+    --text: #f0ecff;
+    --muted: #a49ad0;
+    --accent: #ff4fd8;
+    --accent-dim: #c23aa8;
+    --cyan: #00e5ff;
+    --orange: #ff6a3d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff4fd8 55%, #ff7a2f);
+    opacity: 0.85;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255,79,216,0.55), 0 0 34px rgba(255,79,216,0.25);
+  }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p { margin-bottom: 18px; font-size: 1rem; }
+  article h3 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+
+  .callout {
+    background: rgba(255,79,216,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol { margin: 0 0 18px 24px; font-size: 1rem; }
+  li { margin-bottom: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.5px; }
+
+  .sources { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--accent); text-decoration: none; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="./" style="color:inherit;text-decoration:none;">Mac Studio <span>AI</span></a></h1>
+    <div class="tagline">Local LLM hub for Mac Studio</div>
+  </div>
+  <nav>
+    <a href="./">Digest</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">December 17, 2026 · Tooling</div>
+
+  <h2>oMLX and TensorFold Both Shipped Qwen4 Speedups for Apple Silicon in the Same Week</h2>
+  <p class="subtitle">Two independent inference projects — oMLX, the menu-bar AI server, and TensorFold, a cross-platform engine written mainly in Zig — both landed new performance work for Qwen4-35B-A3B on Metal between December 7 and December 17. The release notes carry real numbers with stated methodology, which is rarer than it should be.</p>
+
+  <h3>What happened</h3>
+  <p><a href="https://github.com/jundot/omlx">oMLX</a> (about 25,900 GitHub stars) is a free Mac app that turns your machine into a private AI server: it runs models through MLX — Apple's open-source framework for Apple Silicon — serves several requests at once ("continuous batching"), and keeps conversation memory partly on the SSD so long chats don't exhaust unified memory. You manage everything from the macOS menu bar.</p>
+  <p><a href="https://github.com/ashhart/TensorFold">TensorFold</a> (about 2,800 stars, tensorfold.dev) is an open-source inference engine for Metal — Apple's GPU API — plus CUDA and Vulkan. Its releases v1.4.3 through v1.4.5 shipped December 14–17, and its changelog shows active Qwen4-35B-A3B work on Apple Silicon throughout.</p>
+
+  <h3>oMLX: speculative decoding lands for Qwen4</h3>
+  <div class="callout">
+    <strong>Speculative decoding in one paragraph:</strong> a small "draft" model guesses the next few tokens, then the big model checks all the guesses in one parallel pass. Every guess it accepts is a token you got for free. The output is mathematically identical to running the big model alone — this is a lossless speed trick, not a quality trade-off.
+  </div>
+  <p>oMLX v0.8.5 (December 4) added Qwen4 Mixture-of-Experts support including Qwen4-35B-A3B. Then v0.8.6rc1 (December 7) added DFlash speculative decoding for that model, using a separate drafter model (RadixArk/Qwen4-35B-A3B-Dflash2) that emits up to 16 tokens per pass. The release notes report decode speedups of up to +44% over oMLX's previous Lightning MTP path — for example, two concurrent requests on an M3 Ultra going from 245.7 to 354.4 tokens/second total.</p>
+  <p>The methodology is stated in the notes: oQ4e quantization, temperature 1.0 / top_p 0.95 / top_k 20, 512 output tokens, mean of the two fastest of three runs. Those numbers are vendor-reported and have not been independently re-run — but unlike most launch posts, you can check exactly how they were produced.</p>
+  <p>v0.8.6rc2 (December 13) added oQh trellis quantization; the notes report Qwen4-35B-A3B at oQ3h has roughly 40% lower KL divergence than oQ3e at the same file size. KL divergence is a measure of how much a compressed model's behavior drifts from the original — lower means closer to full quality.</p>
+
+  <h3>TensorFold: one engine across Apple, AMD and NVIDIA</h3>
+  <p>TensorFold's Flash Next Metal engine runs published MLX affine checkpoints — including 4-bit/group-32 MTP builds of Qwen4-35B-A3B — and its mlx_tf front end "runs the native Qwen4 Metal engine" on Apple Silicon. A published TensorFold/Qwen4-35B-A3B-TFQ-Ultra-4.50bpw checkpoint serves on Metal, CUDA, Vulkan and through mlx_tf, so the same model file follows you across hardware.</p>
+  <p>v1.4.4 (December 15) added Metal 4.1 NAX acceleration across all standalone mlx_tf models: measured 2.87x prefill and +23–36% decode on LFM2.5-24B, bit-exact. Note what that benchmark ran on — LFM2.5-24B, not Qwen4 — so treat it as evidence the Metal path is getting faster generally, not a Qwen4-specific number.</p>
+
+  <h3>Under the hood: what MLX itself shipped</h3>
+  <p>A correction worth making once, because hype posts repeat it: there is no separate "mlx-metal" project to watch. The Metal GPU kernels ship inside the main <a href="https://github.com/ml-explore/mlx">ml-explore/mlx</a> repo, so every MLX release is effectively an MLX+Metal release.</p>
+  <p>The most recent one, v0.32.5 (November 25), was Metal-heavy and aimed squarely at quantized Mixture-of-Experts inference: staged affine_qmm_t_nax kernels with split-k, a fast fp4-to-half dequantize route, new qmv_mma/qmv_nax kernels for small-batch decode (6–16 rows — exactly the one-token-at-a-time pattern MoE models live in), and sdpa_split kernels added specifically "for speculative decoding." The same technique oMLX just adopted is showing up at the framework level.</p>
+
+  <h3>Why this matters for Mac owners</h3>
+  <p>Qwen4-35B-A3B is a Mixture-of-Experts model: 35 billion total parameters but only about 3 billion active per token. That means near-small-model speed with big-model quality, and at 4-bit quantization it fits comfortably in the unified memory of mid-range Apple Silicon machines. Two independent projects converging on that exact workload within one week — with published tokens/second numbers and stated methodology — is the tooling layer catching up to the model wave covered <a href="qwen4-gsq-rco-quants.html">earlier this month</a>. If you run Qwen4 locally, the December releases from oMLX and TensorFold are worth a look even if you don't switch engines.</p>
+
+  <div class="sources">
+    Sources: <a href="https://github.com/jundot/omlx/releases">oMLX releases v0.8.5 / v0.8.6rc1 / v0.8.6rc2 (GitHub)</a> · <a href="https://github.com/ashhart/TensorFold">TensorFold repo, CHANGELOG and releases v1.4.3–v1.4.5</a> · <a href="https://github.com/ml-explore/mlx/releases">MLX v0.32.5 release notes</a>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>Mac Studio AI · Independent curation of local-AI news for Apple Silicon.</p>
+  <!-- TODO: add contact email once the domain is set -->
+  <p style="margin-top:6px;"><a href="https://x.com/macstudioai">@macstudioai on X</a> · <a href="about.html">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>

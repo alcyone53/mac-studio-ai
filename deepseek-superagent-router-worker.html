@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Open-Sourced a "Super-Agent" Prototype — Here's What It Actually Does — Mac Studio AI</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="canonical" href="https://macstudioai.com/deepseek-superagent-router-worker.html">
+<style>
+  :root {
+    --bg: #0e0a2a;
+    --surface: #191447;
+    --border: #35296e;
+    --text: #f0ecff;
+    --muted: #a49ad0;
+    --accent: #ff4fd8;
+    --accent-dim: #c23aa8;
+    --cyan: #00e5ff;
+    --orange: #ff6a3d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0 16px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #00e5ff, #ff4fd8 55%, #ff7a2f);
+    opacity: 0.85;
+  }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.4rem; letter-spacing: -0.5px; }
+  .brand h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(255,79,216,0.55), 0 0 34px rgba(255,79,216,0.25);
+  }
+  .tagline { color: var(--muted); font-size: 0.9rem; }
+  nav { margin-top: 12px; display: flex; gap: 20px; font-size: 0.85rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  article h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  article p { margin-bottom: 18px; font-size: 1rem; }
+  article h3 { font-size: 1.15rem; margin: 28px 0 12px; color: var(--accent); }
+
+  .callout {
+    background: rgba(255,79,216,0.08);
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .callout strong { color: var(--text); }
+
+  ul, ol { margin: 0 0 18px 24px; font-size: 1rem; }
+  li { margin-bottom: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.5px; }
+
+  .sources { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  .sources a { color: var(--accent); text-decoration: none; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+    padding: 24px 0 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.2rem; }
+    article h2 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <h1><a href="./" style="color:inherit;text-decoration:none;">Mac Studio <span>AI</span></a></h1>
+    <div class="tagline">Local LLM hub for Mac Studio</div>
+  </div>
+  <nav>
+    <a href="./">Digest</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main>
+<article>
+  <div class="post-meta">November 1, 2026 · Agents</div>
+
+  <h2>DeepSeek Open-Sourced a "Super-Agent" Prototype — Here's What It Actually Does</h2>
+  <p class="subtitle">deepseek-ai/dsh-superagent-prototype is a real MIT-licensed release under DeepSeek's official GitHub org (~25,600 stars). The design idea — cheap rules filter noise before any model call, then router and worker sessions split the work — is genuinely interesting. The viral framing of it is not: this is a research prototype scoped to one repository.</p>
+
+  <h3>What happened</h3>
+  <p>On October 31 DeepSeek created <a href="https://github.com/deepseek-ai/dsh-superagent-prototype">dsh-superagent-prototype</a> (MIT license, TypeScript), accompanied by an article, "Exploring Super-agent Design: Towards a More Autonomous Agent System," published November 1 on DeepSeek Harness — the company's open-source agent platform, which ships a macOS Apple Silicon desktop app.</p>
+  <div class="callout">
+    <strong>What a "super-agent" means here:</strong> instead of a chatbot you prompt, it's a background agent that watches a GitHub repo, uses cheap code rules to filter out noise before spending any model calls, and spins up isolated worker sessions for tasks worth doing — then pings you only when a human decision is needed. The bottleneck it attacks is your attention, not model quality.
+  </div>
+
+  <h3>The router/worker split, in plain language</h3>
+  <p>One lightweight "router" session reads everything incoming and decides what matters; heavier "worker" sessions do the actual coding in separate directories, so one task's context never bleeds into another. A rule-based triage layer ("Le tri," per the docs) filters noise before any model call is made — the first line of defense against burning tokens on junk. The project's philosophy doc states the goal as "take as little human attention as possible, and give as much value as possible."</p>
+
+  <h3>What it is NOT</h3>
+  <ul>
+    <li><strong>Not a multi-surface assistant.</strong> A widely shared thread framed it as an agent living in "your chat, your GitHub, your CI." The actual prototype is scoped to ONE GitHub repository plus an optional Feishu chat bot. CI integration and other surfaces are listed as "directions for future development."</li>
+    <li><strong>Not production software.</strong> The README says so itself: "Research prototype for reference only, not an official DeepSeek product... Treat it as research code, not production-ready software." Prerequisites include Node.js 22.19+/24+, pnpm, git 2.32+, Python 3.8+, tmux, and GitHub CLI 2.48+.</li>
+    <li><strong>Not verified to run locally.</strong> It requires a configured model provider in DeepSeek Harness; the docs imply an API provider by default, and we found no confirmation that fully-local models work. Do not assume it runs offline until someone tests it.</li>
+  </ul>
+
+  <h3>The security footnote worth reading</h3>
+  <p>DeepSeek's own deployment docs note that presets run with "danger-full-access" as the operator's OS user, and recommend a dedicated OS account for isolation. That is honest labeling — and a good reminder that agent tooling with broad file access deserves its own user account on any machine, Mac included.</p>
+
+  <h3>Why this matters for Mac owners</h3>
+  <p>The Apple Silicon angle is real but narrow: DeepSeek Harness ships a macOS desktop app, so the surrounding ecosystem is Mac-friendly. The takeaway for local-AI users is architectural rather than installable — the router/worker pattern (cheap triage first, isolated workers second) is a design you can apply to any agent stack, including ones running fully on your own hardware. As a product today, it is research code for GitHub-heavy developers, not something to install on a Mac this week.</p>
+
+  <div class="sources">
+    Sources: <a href="https://github.com/deepseek-ai/dsh-superagent-prototype">deepseek-ai/dsh-superagent-prototype (GitHub)</a> · <a href="https://www.deepseek.com/en/harness/">DeepSeek Harness</a> · <a href="https://x.com/DeepSeekHarness/status/2116857257245987236">"Exploring Super-agent Design" article announcement (Nov 1, 2026)</a>
+  </div>
+
+</article>
+</main>
+
+<footer>
+  <p>Mac Studio AI · Independent curation of local-AI news for Apple Silicon.</p>
+  <!-- TODO: add contact email once the domain is set -->
+  <p style="margin-top:6px;"><a href="https://x.com/macstudioai">@macstudioai on X</a> · <a href="about.html">About this project</a></p>
+</footer>
+
+</div>
+</body>
+</html>
