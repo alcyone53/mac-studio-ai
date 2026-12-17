@@ -17,5 +17,5 @@ News blog on LLM technology for Apple Silicon / Mac Studio owners — personal a
 ## TODO
 
 - [x] Wire Porkbun domain: `CNAME` file pushed, GitHub Pages custom domain set (`macstudioai.com`), DNS pointed (4 apex A records → 185.199.108–111.153, `www` CNAME → alcyone53.github.io), canonical links updated to `https://macstudioai.com/…`. Remaining: GitHub TLS cert issuance + enable Enforce HTTPS once issued.
-- [ ] Favicon / logo.
+- [x] Favicon / logo — circular neon "AI" mark from user's artwork (favicon.ico 16/32/48 + icon-512.png + apple-touch-icon.png), wired into index/about/template Dec 17, 2026.
 - [ ] X profile link + handle in footer/about once confirmed; contact email.
